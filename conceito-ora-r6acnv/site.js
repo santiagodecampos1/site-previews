@@ -181,7 +181,7 @@ function start() {
   };
   const at = () => clamp((scrollY - palco.offsetTop) / (palco.offsetHeight - H));
 
-  const FOCUS = { beatriz: 0.46, ortigarden: 0.56, mls: 0.66 }; // the part of each picture that should sit in the O
+  const FOCUS = { peras: 0.33, beatriz: 0.46, ortigarden: 0.56, mls: 0.66 }; // the part of each picture that should sit in the O
   let port = null;
   function place(p) {
     const tall = W / H < 1, T = tall ? TALL : WIDE, ring = tall ? RING_T : RING_W;
@@ -196,11 +196,13 @@ function start() {
       let z = 2 + Math.round(w / W * 10), r = 1, show = 1;
       if (i === lead || i === leadOld) {
         const k = out;
-        let x0 = 0, y0 = 0, w0 = cover;
+        // on upright screens the picture is much wider than the window: its best part stays in the middle there too
+        const rest = (ww) => { const s = Math.max(0, (ww - W) / 2); return clamp((0.5 - (FOCUS[c.dataset.id] || 0.5)) * ww, -s, s); };
+        let x0 = rest(cover), y0 = 0, w0 = cover;
         if (port) { // as large as the opening needs, then as large as the window
           w0 = Math.min(cover, Math.max(port.rx * W * 3.1, port.ry * H * 3.4));
           const free = 1 - smooth((w0 / cover - 0.45) / 0.55);
-          x0 = port.x * W * free + (0.5 - (FOCUS[c.dataset.id] || 0.5)) * w0 * free;
+          x0 = port.x * W * free + lerp(rest(w0), (0.5 - (FOCUS[c.dataset.id] || 0.5)) * w0, free);
           y0 = port.y * H * free;
         }
         x = lerp(x0, x, k); y = lerp(y0, y, k); w = lerp(w0, w, k);
@@ -292,7 +294,7 @@ function start() {
     leadOld = lead; lead = i; leadT = 0;
     const im = $("img", cards[i]);
     im.loading = "eager";
-    im.sizes = "100vw";
+    im.sizes = "max(102vw, 136vh)";
   };
   // reached with the keyboard: bring the gallery to where it can be seen
   const go = (q) => scrollTo(0, palco.offsetTop + q * (palco.offsetHeight - H));
