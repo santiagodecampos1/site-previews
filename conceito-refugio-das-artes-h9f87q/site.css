@@ -173,7 +173,7 @@ h1{font-size:clamp(38px,11.7vw,92px)}
 .hang{margin-top:8px}
 .room .btn{top:calc(100% + 10px);padding:8px 16px}
 }
-:root:not(.js) .bar{position:absolute}
+:root:not(.js,.quiet) .bar{position:absolute}
 @media (max-width:760px){
 .lang{padding:10px 0}
 .all,.o-head,.h-row,.r-grid,footer .wrap{grid-template-columns:minmax(0,1fr);gap:20px}

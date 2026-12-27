@@ -69,7 +69,7 @@ header();
 /* small movements. Everything can be read and used without them */
 const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches || location.search.includes("still");
 const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
-if (quiet) root.classList.remove("js");
+if (quiet) root.classList.replace("js", "quiet");
 else {
   const io = new IntersectionObserver((es) => es.forEach((x) => x.isIntersecting && (io.unobserve(x.target), x.target.classList.add("in"))), { rootMargin: "0px 0px -12% 0px" });
   $$("main > section h2").forEach((h) => {
