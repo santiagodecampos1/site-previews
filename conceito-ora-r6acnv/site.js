@@ -181,7 +181,7 @@ function start() {
   };
   const at = () => clamp((scrollY - palco.offsetTop) / (palco.offsetHeight - H));
 
-  const FOCUS = { peras: 0.33, beatriz: 0.43, ortigarden: 0.56 }; // the part of each picture that should sit in the O
+  const FOCUS = { beatriz: 0.46, ortigarden: 0.56, mls: 0.66 }; // the part of each picture that should sit in the O
   let port = null;
   function place(p) {
     const tall = W / H < 1, T = tall ? TALL : WIDE, ring = tall ? RING_T : RING_W;
