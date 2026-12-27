@@ -8,6 +8,8 @@ const links = $$(".rail a");
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = (x) => ((x = clamp(x)), x * x * (3 - 2 * x));
 
+addEventListener("load", () => setTimeout(() => root.classList.add("ready"), 300)); // only links pressed later scroll smoothly
+
 /* photographs of a room */
 $$(".hang").forEach((h) => {
   const big = $(".main img", h);
@@ -64,6 +66,150 @@ function header() {
 addEventListener("scroll", header, { passive: true });
 header();
 
+/* small movements. Everything can be read and used without them */
+const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches || location.search.includes("still");
+const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+if (quiet) root.classList.remove("js");
+else {
+  const io = new IntersectionObserver((es) => es.forEach((x) => x.isIntersecting && (io.unobserve(x.target), x.target.classList.add("in"))), { rootMargin: "0px 0px -12% 0px" });
+  $$("main > section h2").forEach((h) => {
+    const text = h.textContent, sr = document.createElement("span"), box = document.createElement("span");
+    sr.textContent = text;
+    sr.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap";
+    box.setAttribute("aria-hidden", "true");
+    text.split(" ").forEach((word, i) => {
+      const w = document.createElement("span"), s = document.createElement("span");
+      w.className = "w";
+      s.textContent = word;
+      s.style.setProperty("--i", i);
+      w.append(s);
+      box.append(w, " ");
+    });
+    h.replaceChildren(sr, box);
+    h.classList.add("rise");
+    io.observe(h);
+  });
+  $$(".shut").forEach((n) => io.observe(n));
+  const h1 = $("h1");
+  if (mouse) {
+    h1.classList.add("lamp");
+    addEventListener("pointermove", (ev) => {
+      if (scrollY > innerHeight) return;
+      const r = h1.getBoundingClientRect();
+      h1.style.setProperty("--lx", ev.clientX - r.left + "px");
+      h1.style.setProperty("--ly", ev.clientY - r.top + "px");
+    }, { passive: true });
+  }
+}
+
+/* the photographs outside: a pile of prints that spreads into a row while the page scrolls, then moves along until somebody touches it */
+const strip = $(".strip");
+if (!quiet) {
+  const items = $$("li", strip), lean = [-7, 5, -3, 8, -5, 3, -8, 6];
+  let mine = false, at = -1;
+  const lay = () => {
+    const top = strip.offsetTop + (strip.offsetParent === document.body ? 0 : strip.offsetParent?.offsetTop || 0), y = top - scrollY, H = innerHeight;
+    if (y > H * 1.3 || y + strip.offsetHeight < -200) return;
+    const t = ease((H * 0.9 - y) / (H * 0.58));
+    if (t !== at) {
+      at = t;
+      strip.classList.toggle("pile", t < 1);
+      items.forEach((li, i) => {
+        const k = ease(t * 1.3 - i * 0.03), mid = strip.clientWidth / 2 + strip.scrollLeft - (li.offsetLeft + li.offsetWidth / 2);
+        li.style.transform = k < 1 ? `translate(${((mid + ((i % 3) - 1) * 46) * (1 - k)).toFixed(1)}px,${((i % 2 ? 14 : -8) * (1 - k)).toFixed(1)}px) rotate(${(lean[i % 8] * (1 - k)).toFixed(2)}deg)` : "";
+        li.style.zIndex = k < 1 ? items.length - i : "";
+        $("figcaption", li).style.opacity = k < 1 ? ease(k * 2 - 1) : "";
+      });
+    }
+    if (!mine) {
+      const go = clamp((H * 0.36 - y) / (H * 0.36 + strip.offsetHeight));
+      if (go > 0) strip.classList.add("auto"); // no snapping once the page has moved it: the row would jump under the finger
+      strip.scrollLeft = go * (strip.scrollWidth - strip.clientWidth) * 0.75;
+    }
+  };
+  const take = () => { mine = true; };
+  strip.addEventListener("focusin", (ev) => ev.target !== strip && ev.target.matches(":focus-visible") && ev.target.closest("li").scrollIntoView({ inline: "center", block: "nearest" }));
+  ["pointerdown", "touchstart", "keydown", "focusin"].forEach((n) => strip.addEventListener(n, take, { passive: true }));
+  strip.addEventListener("wheel", (ev) => Math.abs(ev.deltaX) > Math.abs(ev.deltaY) && take(), { passive: true });
+  addEventListener("scroll", lay, { passive: true });
+  addEventListener("resize", () => ((at = -1), lay()));
+  lay();
+}
+
+/* any photograph can be opened large */
+const say = document.body.dataset, big = document.createElement("dialog");
+big.className = "big";
+big.innerHTML = `<img alt=""><p><span></span><button type="button">${say.prev}</button><button type="button">${say.next}</button><button type="button">${say.close}</button></p>`;
+document.body.append(big);
+const bigImg = $("img", big), [prevB, nextB, closeB] = $$("button", big);
+let set = [], n = 0, from = null;
+const show = (i) => {
+  n = (i + set.length) % set.length;
+  const o = set[n];
+  bigImg.srcset = "";
+  bigImg.src = o.src;
+  bigImg.alt = o.alt;
+  $("span", big).textContent = o.alt;
+};
+async function flow(change, a, b) {
+  if (quiet || !document.startViewTransition) return change();
+  root.classList.add("photo");
+  if (a) a.style.viewTransitionName = "foto";
+  const v = document.startViewTransition(() => { if (a) a.style.viewTransitionName = ""; change(); if (b) b.style.viewTransitionName = "foto"; });
+  await v.finished.catch(() => {});
+  if (b) b.style.viewTransitionName = "";
+  root.classList.remove("photo");
+}
+async function openBig(img, list, i) {
+  from = img;
+  set = list;
+  const warm = new Image();
+  warm.src = list[i].src;
+  await Promise.race([warm.decode().catch(() => {}), new Promise((r) => setTimeout(r, 700))]);
+  flow(() => { show(i); big.showModal(); document.documentElement.style.overflow = "hidden"; }, img, bigImg);
+}
+const shut = () => flow(() => { big.close(); document.documentElement.style.overflow = ""; }, bigImg, from);
+prevB.addEventListener("click", () => show(n - 1));
+nextB.addEventListener("click", () => show(n + 1));
+closeB.addEventListener("click", shut);
+bigImg.addEventListener("click", shut);
+big.addEventListener("cancel", (ev) => (ev.preventDefault(), shut()));
+big.addEventListener("keydown", (ev) => ev.key === "ArrowRight" ? show(n + 1) : ev.key === "ArrowLeft" && show(n - 1));
+const full = (im) => im.getAttribute("src");
+function zoom(box, img, list) {
+  box.classList.add("zoom");
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "look";
+  b.setAttribute("aria-label", say.open + ": " + img.alt);
+  b.addEventListener("click", () => { const l = list(); openBig(img, l, Math.max(0, l.findIndex((o) => o.src === full(img)))); });
+  if (mouse && !quiet) box.addEventListener("pointermove", (ev) => {
+    const r = box.getBoundingClientRect();
+    box.style.setProperty("--mx", ((ev.clientX - r.left) / r.width - 0.5) * -2.4 + "%");
+    box.style.setProperty("--my", ((ev.clientY - r.top) / r.height - 0.5) * -2.4 + "%");
+  }, { passive: true });
+  new MutationObserver(() => b.setAttribute("aria-label", say.open + ": " + img.alt)).observe(img, { attributeFilter: ["alt"] });
+  box.append(b);
+}
+$$(".hang").forEach((h) => zoom($(".main", h), $(".main img", h), () => $$(".thumb", h).map((t) => ({ src: t.dataset.src, alt: t.dataset.alt }))));
+const outside = $$("img", strip);
+outside.forEach((im) => {
+  const d = document.createElement("div");
+  im.replaceWith(d);
+  d.append(im);
+  zoom(d, im, () => outside.map((o) => ({ src: full(o), alt: o.alt })));
+});
+
+/* the other language opens at the same place */
+$(".lang").addEventListener("click", (ev) => {
+  const here = root.classList.contains("live") && scrollY < stage.offsetTop + stage.offsetHeight - innerHeight
+    ? (scrollY > innerHeight * 0.6 ? layers.reduce((a, l) => (+l.style.opacity > +a.style.opacity ? l : a)).id : "")
+    : $$(".room, main > section[id]").filter((s) => s.getBoundingClientRect().top < innerHeight * 0.5).pop()?.id;
+  ev.currentTarget.hash = here || "";
+});
+
+let moved = false;
+["wheel", "touchstart", "keydown", "pointerdown"].forEach((n) => addEventListener(n, () => (moved = true), { passive: true, once: true }));
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const gl = () => {
   try {
@@ -73,6 +219,7 @@ const gl = () => {
   }
 };
 if (!calm.matches && !location.search.includes("still") && gl()) start().catch(() => flat());
+else flat();
 
 function flat() {
   root.classList.remove("live", "wait");
@@ -95,7 +242,7 @@ async function start() {
     S.resize(innerWidth, innerHeight, devicePixelRatio * s);
     const ms = S.cost();
     if (ms < 15) break;
-    if (s === 0.55 && ms > 70) return S.renderer.dispose();
+    if (s === 0.55 && ms > 70) return flat(), S.renderer.dispose();
   }
   root.classList.add("live", "wait");
   let W = 0, H = 0, p = null, shown = -1, run = 0, slow = 0, count = 0, last = 0, prev = 0;
@@ -194,9 +341,11 @@ async function start() {
     ev.preventDefault();
     go(i + 1);
     history.replaceState(null, "", a.hash);
+    if (!ev.detail && a.closest(".rail")) setTimeout(() => $("button,a", layers[i + 1])?.focus({ preventScroll: true }), 1100); // chosen with the keyboard: carry on inside the room
   });
   const h = rooms.indexOf(location.hash.slice(1));
   if (h >= 0) go(h + 1);
+  else if (location.hash && !moved) $(location.hash)?.scrollIntoView({ behavior: "instant" }); // the first part just grew: stay at the place asked for
   // touch an object on the first screen to go to its room
   view.addEventListener("click", (ev) => {
     if (p > 0.3 || ev.target.closest("a,button")) return;

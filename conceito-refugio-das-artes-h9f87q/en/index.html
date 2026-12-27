@@ -17,10 +17,12 @@
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/marcellus@5.2.5/files/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css">
+<script>(function(c){c.add('js');if(location.hash&&location.search.indexOf('still')<0&&!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('live','wait')})(document.documentElement.classList)</script>
+<link rel="expect" href="#rodape" blocking="render">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="../site.js"></script>
+<script type="module" src="../site.js" onerror="document.documentElement.classList.remove('js','live','wait')"></script>
 </head>
-<body>
+<body data-open="See the photo larger" data-close="Close" data-prev="Previous" data-next="Next">
 <a class="skip" href="#casa">Skip to content</a>
 <header class="bar" id="topo">
 <a class="mark" href="#topo">Refúgio das Artes</a>
@@ -85,36 +87,36 @@
 </div>
 </div>
 
-<section class="all wrap"><h2>In all five rooms</h2><p>Double bed, private bathroom, Wi-Fi, cable TV, fridge and kettle. Rooms are cleaned every day.</p></section>
+<section class="all wrap" id="todos"><h2>In all five rooms</h2><p>Double bed, private bathroom, Wi-Fi, cable TV, fridge and kettle. Rooms are cleaned every day.</p></section>
 
 <section class="morning wrap" id="casa">
-<div class="m-big"><img src="../img/pequeno-almoco.webp" srcset="../img/pequeno-almoco-s.webp 800w, ../img/pequeno-almoco.webp 1600w" sizes="(max-width: 700px) 100vw, 62vw" width="1600" height="1067" alt="Glazed breakfast room looking out to the garden" loading=lazy decoding="async"></div>
+<div class="m-big par"><img src="../img/pequeno-almoco.webp" srcset="../img/pequeno-almoco-s.webp 800w, ../img/pequeno-almoco.webp 1600w" sizes="(max-width: 700px) 100vw, 62vw" width="1600" height="1067" alt="Glazed breakfast room looking out to the garden" loading=lazy decoding="async"></div>
 <div class="m-text"><h2>In the morning, breakfast is already on the table.</h2><p>The buffet is included in your stay and is served in the glazed room facing the courtyard.</p>
 <dl class="hours"><div><dt>Monday to Saturday</dt><dd>8:30 to 10:30</dd></div><div><dt>Sunday</dt><dd>9:00 to 10:30</dd></div></dl></div>
-<div class="m-small"><img src="../img/mesa.webp" srcset="../img/mesa-s.webp 800w, ../img/mesa.webp 1080w" sizes="(max-width: 700px) 60vw, 28vw" width="1080" height="1080" alt="Table laid with bread, croissants and juice" loading=lazy decoding="async"></div>
+<div class="m-small shut drift"><img src="../img/mesa.webp" srcset="../img/mesa-s.webp 800w, ../img/mesa.webp 1080w" sizes="(max-width: 700px) 60vw, 28vw" width="1080" height="1080" alt="Table laid with bread, croissants and juice" loading=lazy decoding="async"></div>
 </section>
 
-<section class="house">
-<div class="h-photo"><img src="../img/alpendre.webp" srcset="../img/alpendre-s.webp 800w, ../img/alpendre.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Porch with stone walls, wooden beams and red armchairs" loading=lazy decoding="async"></div>
-<div class="h-row wrap"><div><h2>Stone, timber and a fireplace.</h2><p>The porch, the living room with its fireplace and the equipped kitchen are shared by all guests. At the honesty bar, you help yourself and write down what you had.</p></div><img src="../img/sala.webp" srcset="../img/sala-s.webp 800w, ../img/sala.webp 1600w" sizes="(max-width: 700px) 100vw, 45vw" width="1600" height="1067" alt="Dining room with wooden beams and a terracotta floor" loading=lazy decoding="async"></div>
+<section class="house" id="alpendre">
+<div class="h-photo par"><img src="../img/alpendre.webp" srcset="../img/alpendre-s.webp 800w, ../img/alpendre.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Porch with stone walls, wooden beams and red armchairs" loading=lazy decoding="async"></div>
+<div class="h-row wrap"><div><h2>Stone, timber and a fireplace.</h2><p>The porch, the living room with its fireplace and the equipped kitchen are shared by all guests. At the honesty bar, you help yourself and write down what you had.</p></div><div class="shut"><img src="../img/sala.webp" srcset="../img/sala-s.webp 800w, ../img/sala.webp 1600w" sizes="(max-width: 700px) 100vw, 45vw" width="1600" height="1067" alt="Dining room with wooden beams and a terracotta floor" loading=lazy decoding="async"></div></div>
 </section>
 
-<section class="outside">
+<section class="outside" id="jardim">
 <div class="o-head wrap"><h2>Outside</h2><p>The courtyard and garden have shade, sunbeds and corners for sitting quietly.</p></div>
 <ul class="strip" tabindex="0" aria-label="Photos of the outside"><li class="w"><figure><img src="../img/patio.webp" srcset="../img/patio-s.webp 800w, ../img/patio.webp 1600w" sizes="(max-width: 700px) 80vw, 45vw" width="1600" height="1067" alt="The courtyard, under the big tree" loading=lazy decoding="async"><figcaption>The courtyard, under the big tree</figcaption></figure></li><li class="n"><figure><img src="../img/caminho.webp" srcset="../img/caminho-s.webp 800w, ../img/caminho.webp 1440w" sizes="(max-width: 700px) 80vw, 45vw" width="1440" height="1920" alt="The garden path" loading=lazy decoding="async"><figcaption>The garden path</figcaption></figure></li><li class="n"><figure><img src="../img/fonte.webp" srcset="../img/fonte-s.webp 800w, ../img/fonte.webp 1440w" sizes="(max-width: 700px) 80vw, 45vw" width="1440" height="1920" alt="One of the fountains" loading=lazy decoding="async"><figcaption>One of the fountains</figcaption></figure></li><li class="w"><figure><img src="../img/casa.webp" srcset="../img/casa-s.webp 800w, ../img/casa.webp 1600w" sizes="(max-width: 700px) 80vw, 45vw" width="1600" height="1200" alt="The house from the entrance" loading=lazy decoding="async"><figcaption>The house from the entrance</figcaption></figure></li><li class="n"><figure><img src="../img/buda.webp" srcset="../img/buda-s.webp 800w, ../img/buda.webp 1440w" sizes="(max-width: 700px) 80vw, 45vw" width="1440" height="1920" alt="The Buddha corner" loading=lazy decoding="async"><figcaption>The Buddha corner</figcaption></figure></li><li class="w"><figure><img src="../img/piscina.webp" srcset="../img/piscina-s.webp 800w, ../img/piscina.webp 1600w" sizes="(max-width: 700px) 80vw, 45vw" width="1600" height="1200" alt="The pool, open in summer" loading=lazy decoding="async"><figcaption>The pool, open in summer</figcaption></figure></li><li class="w"><figure><img src="../img/espreguicadeiras.webp" srcset="../img/espreguicadeiras-s.webp 800w, ../img/espreguicadeiras.webp 1600w" sizes="(max-width: 700px) 80vw, 45vw" width="1600" height="1200" alt="The sunbeds" loading=lazy decoding="async"><figcaption>The sunbeds</figcaption></figure></li></ul>
 </section>
 
-<section class="studio" id="studio"><div class="wrap s-grid">
-<div class="s-a"><img src="../img/studio-1.webp" srcset="../img/studio-1-s.webp 800w, ../img/studio-1.webp 1600w" sizes="(max-width: 700px) 100vw, 50vw" width="1600" height="1200" alt="Studio entrance with its stone porch" loading=lazy decoding="async"></div>
+<section class="studio arch" id="studio"><div class="wrap s-grid">
+<div class="s-a shut"><img src="../img/studio-1.webp" srcset="../img/studio-1-s.webp 800w, ../img/studio-1.webp 1600w" sizes="(max-width: 700px) 100vw, 50vw" width="1600" height="1200" alt="Studio entrance with its stone porch" loading=lazy decoding="async"></div>
 <div class="s-text"><h2>The Studio, for having a place to yourselves.</h2><p>Separate from the guesthouse, it has two bedrooms, a private bathroom, a full kitchen and a barbecue area. You check yourselves in. The garden and pool are shared with the guesthouse, and breakfast can be added.</p><a class="btn" href="#reservar" data-room="studio">Book the Studio</a></div>
-<div class="s-b"><img src="../img/studio-2.webp" srcset="../img/studio-2-s.webp 800w, ../img/studio-2.webp 1600w" sizes="(max-width: 700px) 100vw, 55vw" width="1600" height="900" alt="Studio kitchen and dining table" loading=lazy decoding="async"></div>
+<div class="s-b par"><img src="../img/studio-2.webp" srcset="../img/studio-2-s.webp 800w, ../img/studio-2.webp 1600w" sizes="(max-width: 700px) 100vw, 55vw" width="1600" height="900" alt="Studio kitchen and dining table" loading=lazy decoding="async"></div>
 <div class="s-c"><img src="../img/studio-3.webp" srcset="../img/studio-3-s.webp 800w, ../img/studio-3.webp 1200w" sizes="(max-width: 700px) 100vw, 30vw" width="1200" height="1600" alt="Studio living room with a colourful rug" style="object-position:50% 70%" loading=lazy decoding="async"></div>
 </div></section>
 
 <section class="around wrap" id="volta"><h2>Less than 30 minutes away by car</h2>
 <dl><div><dt>Caves</dt><dd>Moeda, Mira de Aire and Santo António</dd></div><div><dt>Castles and towns</dt><dd>Porto de Mós and Aljubarrota</dd></div><div><dt>Heritage</dt><dd>Batalha Monastery and the Sanctuary of Fátima</dd></div><div><dt>Nature</dt><dd>Trails, lagoons, waterfalls and viewpoints in the hills</dd></div></dl></section>
 
-<section class="reserve" id="reservar"><div class="wrap r-grid">
+<section class="reserve arch" id="reservar"><div class="wrap r-grid">
 <div><h2>Book your stay</h2><p class="r-p">Book directly and you are guaranteed the best price.</p>
 <form novalidate data-ok="{room}, {a} to {b}. This is a demonstration, so nothing was sent. On the finished site, this button opens the booking engine the house already uses." data-err="Choose your arrival and departure dates. Departure must be after arrival.">
 <label class="full">Where would you like to stay<select name="room"><option value="movimento">Movimento</option><option value="escrever">Escrever</option><option value="musica">Música</option><option value="atelier">Atelier</option><option value="memoria">Memória</option><option value="studio">Studio</option></select></label>
@@ -131,7 +133,7 @@
 <div class="info"><h2>Before you arrive</h2><dl><div><dt>Check-in</dt><dd>From 14:00 to 18:00. Outside those hours you can let yourself in.</dd></div><div><dt>Check-out</dt><dd>Until 11:30.</dd></div><div><dt>Cancellation</dt><dd>Full refund up to 21 days before arrival.</dd></div><div><dt>Payment</dt><dd>Card, bank transfer or MB Way.</dd></div><div><dt>In the house</dt><dd>Private parking. No smoking indoors, and pets are not accepted.</dd></div></dl></div>
 </div></section>
 </main>
-<footer><div class="wrap">
+<footer class="arch low" id="rodape"><div class="wrap">
 <p class="f-mark">Refúgio das Artes</p>
 <address>Rua do Barreirão, 9, Mendiga<br>2480-215 Porto de Mós<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Ref%C3%BAgio+das+Artes+Mendiga+Porto+de+M%C3%B3s" rel="noopener">See on the map</a></address>
 <ul><li><a href="https://www.instagram.com/refugioearte/" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/refugioearte/" rel="noopener">Facebook</a></li><li><a href="https://www.livroreclamacoes.pt/" rel="noopener">Complaints book</a></li></ul>
