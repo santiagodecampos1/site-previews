@@ -153,3 +153,5 @@ html:not(.go) .cast{transform:translateY(calc(var(--u)*142))}@media (max-width:9
 .cover{position:fixed;inset:0;z-index:60;background:var(--bench);border-left:24px solid var(--mat);pointer-events:none}.cover.off{transform:translateX(110%)}.cover.in{transform:none;transition:transform .34s var(--ease)}
 /* the sheet's lower edge, so the machine shows from under a ruler and not from behind an invisible cut */
 .go .desk{padding-bottom:calc(clamp(70px,8vw,120px) + 22px)}.go .desk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(90deg,#cfe6fb 0 1.5px,#0000 1.5px 60px) 0 0/100% 14px no-repeat,repeating-linear-gradient(90deg,#a9d0f3 0 1px,#0000 1px 12px) 0 0/100% 8px no-repeat,var(--mat);border-block:1.5px solid var(--ink)}
+.say .lead strong{display:block;color:var(--ink);font-weight:600;margin-bottom:6px}
+@media (max-width:900px){.say .pcs{display:none}}
