@@ -1,0 +1,9 @@
+(function(){var d=document,calm=matchMedia('(prefers-reduced-motion: reduce)').matches||/Headless/.test(navigator.userAgent);
+// each step has a switch: it lights that room in the drawing. Scrolling turns them on in order; a press turns one on or off
+var L=[].slice.call(d.querySelectorAll('.steps li')),used=false;function put(li,on){li.classList.toggle('on',on);li.querySelector('button').setAttribute('aria-pressed',on);d.querySelectorAll('.story [data-room="'+li.dataset.room+'"]').forEach(function(r){r.classList.toggle('on',on)})}
+L.forEach(function(li){li.querySelector('button').addEventListener('click',function(){used=true;put(li,!li.classList.contains('on'))})});
+if(calm||!('IntersectionObserver' in window))L.forEach(function(li){put(li,true)});else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){io.unobserve(x.target);if(!used)put(x.target,true)}})},{rootMargin:'0px 0px -38% 0px'});L.forEach(function(li){io.observe(li)})}
+d.querySelectorAll('.find [data-room]').forEach(function(r){r.classList.add('on')});
+[['header .menu','#panel'],['.actbar button','#up']].forEach(function(x){var b=d.querySelector(x[0]),p=d.querySelector(x[1]);function set(v){b.setAttribute('aria-expanded',v);p.classList.toggle('open',v);b.textContent=v?'Close':'Menu'}
+b.addEventListener('click',function(){set(!p.classList.contains('open'))});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('open')){set(false);b.focus()}});d.addEventListener('click',function(e){if(!p.contains(e.target)&&e.target!==b)set(false)})});
+var f=d.querySelector('form.demo');if(f)f.addEventListener('submit',function(e){e.preventDefault();f.querySelector('.sent').hidden=false})})();
