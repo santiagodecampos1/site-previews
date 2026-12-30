@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
+<title>Stag and hen parties | Loja das Caricaturas</title><meta name="description" content="To wear, to toast with or to keep from the party."><link rel="canonical" href="https://www.lojadascaricaturas.pt/"><link rel="alternate" hreflang="pt-PT" href="../../ocasiao-despedidas/index.html"><link rel="icon" href="../../img/campus.webp"><link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/grandstander.woff2"><link rel="stylesheet" href="../../site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "name": "Loja das Caricaturas", "url": "https://www.lojadascaricaturas.pt/", "telephone": "+351279035357", "email": "geral@lojadascaricaturas.pt", "address": {"@type": "PostalAddress", "streetAddress": "Av. Dr. Francisco Sá Carneiro 17", "postalCode": "5155-233", "addressLocality": "Freixo de Numão", "addressCountry": "PT"}}</script><style data-motion>
+/* Santiago's motion list (skills/motion.md), one shared layer for every concept site: curved section edges, page
+   transitions, reveals, parallax, a bento grid that assembles, cursor and focus reactions, a footer uncovered by the
+   page. Everything is readable without scripts and still under prefers-reduced-motion. */
+@property --edge{syntax:"<length>";inherits:true;initial-value:0px}
+:root{--r:clamp(16px,1.8vw,28px);--curve:clamp(28px,5.5vw,88px);--out:cubic-bezier(.2,.8,.2,1)}
+/* soft shapes */
+.btn,nav.main a.go,.look .btn{border-radius:99px}
+form.demo,dialog{border-radius:var(--r)}
+form.demo input,form.demo select,form.demo textarea{border-radius:12px}
+.media img,.cards img,.occ figure,.occ .text,.mosaic img,.person img{border-radius:var(--r)}
+.occ figure{overflow:hidden}
+.look-editorial .hero img,.look-atelier .hero img{border-radius:var(--r)}
+/* the page below rises into the opening picture as an arc */
+.hero:not(.plain)::before{content:"";position:absolute;z-index:2;left:0;right:0;bottom:-1px;height:calc(var(--curve)*.5);background:var(--paper,#fff);border-radius:50% 50% 0 0/100% 100% 0 0;transform-origin:50% 100%;pointer-events:none}
+.look .hero::before{content:none}
+/* the plain look hangs its text panel over the photo's edge: no arc there, it would cover the buttons */
+html:not(.place):not(.look) .hero:has(>.board)::before{content:none}
+html:not(.place):not(.look) .hero:has(>.board){background:none}
+html:not(.place):not(.look) .hero>.board{border-radius:var(--r);z-index:3}
+/* flowing edges: coloured sections arrive as an arc and settle; the page ends in an arc over the footer */
+.cta,.band,.tone{--edge:calc(var(--curve)*.45);position:relative;border-radius:50% 50% 0 0/var(--edge) var(--edge) 0 0}
+.cta{padding-top:calc(clamp(52px,7vw,92px) + var(--curve)*.4);padding-bottom:calc(clamp(52px,7vw,92px) + var(--curve)*.6)}
+.band{padding-bottom:calc(clamp(110px,14vw,190px) + var(--curve)*.6)}
+.tone{border-radius:50%/var(--edge);padding-bottom:calc(clamp(80px,11vw,150px) + var(--curve)*.3)}
+.tone:has(+.band){border-radius:50% 50% 0 0/var(--edge) var(--edge) 0 0;padding-bottom:calc(clamp(80px,11vw,150px) + var(--curve))}
+.tone+.band{margin-top:calc(var(--curve)*-1)}
+main{position:relative;z-index:1;background:var(--paper,#fff);border-radius:0 0 50% 50%/0 0 var(--curve) var(--curve);overflow:hidden;overflow:clip}
+footer.site{margin-top:calc(var(--curve)*-1);padding-top:calc(72px + var(--curve));position:relative;z-index:0}
+.cta+footer.site{border-top:0}
+html.uncover footer.site{position:sticky;bottom:0}
+/* bento: photos and two facts, every cell filled (see render.Site.gallery) */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(clamp(180px,17.5vw,290px),auto);gap:clamp(10px,1.1vw,18px);grid-auto-flow:dense}
+.tile{position:relative;margin:0;overflow:hidden;overflow:clip;border-radius:var(--r);min-width:0}
+.tile.big{grid-column:span 2;grid-row:span 2}.tile.wide{grid-column:span 2}.tile.full{grid-column:1/-1;grid-row:span 2}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.fact{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:clamp(18px,1.8vw,30px);background:var(--wash);color:var(--text)}
+.tile.fact.deep{background:var(--ink);color:#fff}.look-nocturne .tile.fact.deep{color:var(--paper)}
+.tile.fact h3{font:600 14px/1.3 var(--sans);letter-spacing:0;color:inherit;opacity:.8}
+.tile.fact p{font-size:clamp(17px,1.35vw,21px);line-height:1.35;text-wrap:pretty;overflow-wrap:break-word}.tile.fact .nb{white-space:nowrap}
+.tile.fact a{color:inherit;font-weight:600;font-size:15.5px}
+main:has(.hero):not(:has(.bento)) .features ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.1vw,18px)}
+main:has(.hero):not(:has(.bento)) .features li{border:0;border-radius:var(--r);background:var(--wash);padding:clamp(22px,2.4vw,40px);max-width:none}
+main:has(.hero):not(:has(.bento)) .features li:last-child{grid-column:auto}
+main:has(.hero):not(:has(.bento)) .features li:is(:first-child,:last-child:nth-child(even)){grid-column:1/-1}
+@media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(42vw,auto)}
+.tile.wide{grid-column:auto}.tile.full,.tile.m2,.tile.fact{grid-column:span 2}.tile.fact{min-height:0;align-self:stretch}.bento:has(.fact){grid-auto-rows:auto}.tile:not(.fact){min-height:42vw}.tile.big,.tile.full{grid-row:auto;min-height:72vw}
+main:has(.hero):not(:has(.bento)) .features ul{grid-template-columns:1fr}}
+/* phones: the footer, not a pale strip, goes on under the action bar (each site shows the bar at its own width) */
+html.bar body{padding-bottom:0}
+html.bar footer.site{border-bottom:var(--bar) solid transparent}
+/* small reactions */
+nav.main li{display:flex;align-items:center}
+.btn,nav.main a.go{position:relative;overflow:hidden;isolation:isolate;transition:color .3s,border-color .3s,transform .35s var(--out)}
+.btn::before,nav.main a.go::before{content:"";position:absolute;z-index:-1;left:var(--bx,50%);top:var(--by,50%);width:0;aspect-ratio:1;border-radius:50%;background:currentColor;opacity:.16;transform:translate(-50%,-50%);transition:width .55s var(--out)}
+.btn:active,nav.main a.go:active{transform:scale(.97)}
+nav.main a:not(.go){border-bottom-color:transparent;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--out)}
+nav.main a[aria-current=page]:not(.go){border-bottom-color:transparent;background-size:100% 1px}
+.offer li,.prices li,.three li{transition:padding .4s var(--out),border-color .3s}
+input,select,textarea{transition:border-color .25s,box-shadow .25s}
+form.demo :is(input,select,textarea):focus-visible{outline-offset:0;box-shadow:0 0 0 5px color-mix(in srgb,var(--ink) 14%,transparent)}
+.tile img,.cards img,.media img,.occ img,.mosaic img{transition:transform .8s var(--out)}
+@media (hover:hover){.btn:hover::before,nav.main a.go:hover::before{width:260%}
+nav.main a:not(.go):hover{background-size:100% 1px}
+.offer li:hover,.prices li:hover,.three li:hover{padding-left:10px;border-bottom-color:currentColor}
+.tile:hover img,.cards>*:hover img,.media:hover img,.occ figure:hover img{transform:scale(1.04) translate(var(--mx,0),var(--my,0))}}
+@media (prefers-reduced-motion:no-preference){
+/* the next page rises as an arc; the header stays */
+@view-transition{navigation:auto}
+header.site{view-transition-name:site-head}
+::view-transition-group(site-head){z-index:2}
+::view-transition-old(root){animation:mv-out .5s var(--out) both}
+::view-transition-new(root){animation:mv-in .6s var(--out) both}
+@keyframes mv-out{to{transform:translateY(-6vh);filter:brightness(.8)}}
+@keyframes mv-in{from{clip-path:ellipse(75% 0% at 50% 100%)}to{clip-path:ellipse(150% 150% at 50% 100%)}}
+/* questions open smoothly */
+:root{interpolate-size:allow-keywords}
+.faq details::details-content{height:0;overflow:clip;transition:height .4s var(--out),content-visibility .4s allow-discrete}
+.faq details[open]::details-content{height:auto}
+/* into view, once (motion.js adds .mv and .in; without it everything simply shows) */
+.mv [data-r]{opacity:0;translate:0 30px;transition:opacity .7s var(--out),translate .9s var(--out);transition-delay:calc(var(--i,0)*70ms)}
+.mv [data-r].in{opacity:1;translate:none}
+.mv .hero h1{translate:calc(var(--hx,0)*-7px) calc(var(--hy,0)*-5px);transition:translate .5s var(--out)}
+@supports (animation-timeline:view()){
+html:not(.calm) :is(.cta,.band,.tone){animation:mv-edge linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+@keyframes mv-edge{from{--edge:var(--curve)}to{--edge:calc(var(--curve)*.12)}}
+html:not(.calm) .hero>img{animation:mv-frame linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+@keyframes mv-frame{from{clip-path:inset(0 round 0)}to{clip-path:inset(0 3vw 5vw round var(--r))}}
+html:not(.calm) .hero::before{animation:mv-rise linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 100%}
+@keyframes mv-rise{to{transform:scaleY(1.9)}}
+html:not(.calm) .tile:not(.fact) img{animation:mv-drift linear both;animation-timeline:view()}
+html:not(.calm) .band>img{animation:mv-drift linear both;animation-timeline:view()}
+@keyframes mv-drift{from{scale:1.16;translate:0 -5%}to{scale:1.16;translate:0 5%}}
+/* the grid starts loose and closes into place as it is scrolled */
+html:not(.calm) :is(.tile,.mosaic>img,.occ>*,.cards>*){animation:mv-place linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
+@keyframes mv-place{from{translate:var(--tx,0) var(--ty,60px);rotate:var(--ro,0deg)}to{translate:0 0;rotate:0deg}}
+:is(.bento,.mosaic,.occ,.cards)>:nth-child(3n+1){--tx:-3vw;--ty:50px;--ro:-1.6deg}
+:is(.bento,.mosaic,.occ,.cards)>:nth-child(3n+2){--tx:2vw;--ty:110px;--ro:1.4deg}
+:is(.bento,.mosaic,.occ,.cards)>:nth-child(3n){--tx:4vw;--ty:160px;--ro:2deg}
+@media (max-width:900px){:is(.bento,.mosaic,.occ,.cards)>*{--tx:0px!important;--ty:46px!important}}
+}}
+</style>
+</head><body class="">
+<a class="skip" href="#main">Skip to content</a><p class="concept">Demonstration sketch. This is not the official shop and it takes no orders.</p>
+<header class="site"><div class="wrap"><a class="logo" href="../index.html"><img src="../../img/logo.webp" alt="Loja das Caricaturas, home" width="560" height="246"></a>
+<nav class="main" aria-label="Main"><ul><li><a href="../loja/index.html">Shop</a></li><li><a href="../galeria/index.html">Gallery</a></li><li><a href="../como-funciona/index.html">How it works</a></li><li><a href="../contactos/index.html">Contact</a></li></ul></nav><div class="tools"><a class="tel" href="tel:+351279035357">279 035 357</a><a class="lang" lang="pt-PT" hreflang="pt-PT" href="../../ocasiao-despedidas/index.html">Português</a><a class="bag" href="../cesto/index.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 12H4z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span>Basket</span><b id="n" hidden>0</b></a>
+<details class="menu"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr">Menu</span></summary><div><ul><li><a href="../loja/index.html">Shop</a></li><li><a href="../galeria/index.html">Gallery</a></li><li><a href="../como-funciona/index.html">How it works</a></li><li><a href="../contactos/index.html">Contact</a></li><li><a class="lang" lang="pt-PT" hreflang="pt-PT" href="../../ocasiao-despedidas/index.html">Português</a></li><li><a href="tel:+351279035357">279 035 357</a></li></ul></div></details></div></div></header>
+<nav class="occ-bar" aria-label="Occasions"><div><a href="../ocasiao-aniversario/index.html">Birthday</a><a href="../ocasiao-casamento/index.html">Wedding</a><a href="../ocasiao-namorados/index.html">Couples</a><a href="../ocasiao-familia/index.html">Family</a><a href="../ocasiao-futebol/index.html">Football</a><a href="../ocasiao-profissoes/index.html">Jobs</a><a href="../ocasiao-empresas/index.html">Companies</a><a href="../ocasiao-reforma/index.html">Retirement</a><a href="../ocasiao-finalistas/index.html">Graduates</a><a href="../ocasiao-despedidas/index.html" aria-current="page">Stag and hen parties</a></div></nav><main id="main"><div class="wrap page occ-top"><div><h1>Stag and hen parties</h1><p class="lead">To wear, to toast with or to keep from the party.</p><p class="note">Is there a deadline? Talk to us before ordering. <a class="lk" href="tel:+351279035357">279 035 357</a></p></div><div class="show"><img src="../../img/trofeu-1-s.webp" srcset="../../img/trofeu-1-s.webp 520w, ../../img/trofeu-1.webp 1200w" sizes="(max-width:900px) 90vw, 460px" width="1200" height="1200" alt=""></div></div><section class="row first-row"><div class="wrap"><h2>Choose the gift</h2><div class="grid"><a class="card" href="../produto-grupo/index.html"><span class="im"><img src="../../img/grupo-1-s.webp" srcset="../../img/grupo-1-s.webp 520w, ../../img/grupo-1.webp 1200w" sizes="(max-width:700px) 50vw, 300px" width="1200" height="1698" alt="" loading=lazy></span><h3>Group Caricature</h3><span class="sub">Digital or printed on paper</span><span class="pr"><small>from</small> €55.00</span></a><a class="card" href="../produto-t-shirt/index.html"><span class="im"><img src="../../img/t-shirt-3-s.webp" srcset="../../img/t-shirt-3-s.webp 520w, ../../img/t-shirt-3.webp 690w" sizes="(max-width:700px) 50vw, 300px" width="690" height="690" alt="" loading=lazy></span><h3>Caricature T-shirt</h3><span class="sub">S to XXL, white or black</span><span class="pr"><small>from</small> €48.00</span></a><a class="card" href="../produto-trofeu/index.html"><span class="im"><img src="../../img/trofeu-2-s.webp" srcset="../../img/trofeu-2-s.webp 520w, ../../img/trofeu-2.webp 1200w" sizes="(max-width:700px) 50vw, 300px" width="1200" height="1200" alt="" loading=lazy></span><h3>Caricature Trophy</h3><span class="sub">13 x 18 cm</span><span class="pr"><small>from</small> €69.00</span></a><a class="card" href="../produto-caneca/index.html"><span class="im"><img src="../../img/caneca-3-s.webp" srcset="../../img/caneca-3-s.webp 520w, ../../img/caneca-3.webp 747w" sizes="(max-width:700px) 50vw, 300px" width="747" height="757" alt="" loading=lazy></span><h3>Caricature Mug</h3><span class="sub">With a free A3 poster</span><span class="pr"><small>from</small> €49.00</span></a><a class="card" href="../produto-tela/index.html"><span class="im"><img src="../../img/tela-2-s.webp" srcset="../../img/tela-2-s.webp 520w, ../../img/tela-2.webp 1200w" sizes="(max-width:700px) 50vw, 300px" width="1200" height="1200" alt="" loading=lazy></span><h3>Caricature on Canvas</h3><span class="sub">8 sizes, from 30 x 40 to 80 x 120 cm</span><span class="pr"><small>from</small> €87.00</span></a></div></div></section></main>
+<footer class="site"><div class="wrap"><div class="who"><img src="../../img/campus.webp" alt="" width="420" height="420" loading="lazy"><p><strong>Loja das Caricaturas</strong><br>Av. Dr. Francisco Sá Carneiro 17<br>5155-233 Freixo de Numão</p></div>
+<div><h2>Talk to us</h2><a href="tel:+351279035357">279 035 357</a><a href="tel:+351937462847">937 462 847</a><a href="mailto:geral@lojadascaricaturas.pt">geral@lojadascaricaturas.pt</a><a href="https://wa.me/351937462847" target="_blank" rel="noopener">WhatsApp</a></div>
+<div><h2>Buying</h2><a href="../como-funciona/index.html">How it works</a><a href="https://www.lojadascaricaturas.pt/page/pagamento-e-envios" target="_blank" rel="noopener">Payment and shipping</a><a href="https://www.lojadascaricaturas.pt/contact#withdrawal" target="_blank" rel="noopener">Right of withdrawal</a><a href="https://www.lojadascaricaturas.pt/page/termos-e-condicoes-gerais-da-loja-online" target="_blank" rel="noopener">Terms and conditions</a><a href="https://www.lojadascaricaturas.pt/page/privacidade-e-cookies" target="_blank" rel="noopener">Privacy and cookies</a><a href="https://www.lojadascaricaturas.pt/page/resolucao-alternativa-de-litigios-de-consumo" target="_blank" rel="noopener">Dispute resolution</a><a href="https://www.livroreclamacoes.pt/inicio" target="_blank" rel="noopener">Complaints book</a></div>
+<div><h2>Follow</h2><a href="https://www.instagram.com/lojadascaricaturas.pt" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/lojadascaricaturas.pt" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@lojadascaricaturas" target="_blank" rel="noopener">TikTok</a><a href="https://www.linkedin.com/company/loja-das-caricaturas" target="_blank" rel="noopener">LinkedIn</a></div></div></footer>
+<div class="toast" role="status" hidden></div><script src="../../site.js"></script><script>(function(){
+// The page works and can be read without this file. It adds reveals, cursor reactions and the footer the page uncovers.
+var root=document.documentElement,all=function(s){return [].slice.call(document.querySelectorAll(s))};
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches||/Headless/.test(navigator.userAgent); // still for our own screenshots
+var mouse=matchMedia('(hover: hover) and (pointer: fine)').matches;
+if(calm)root.classList.add('calm');
+if(!calm&&'IntersectionObserver' in window){
+  var list='main h2,.page h1,.first h1,.intro p,.features li,ol.steps li,.offer li,.faq details,.split>*,.facts li,.cta p,.cta .btn,.band p,.band .actions';
+  if(!(window.CSS&&CSS.supports('animation-timeline: view()')))list+=',.tile,.mosaic>img,.occ>*,.cards>*';
+  var els=all(list).filter(function(n){return !n.closest('.hero')&&!(n.parentElement&&n.parentElement.closest('[data-r],.split'))});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){io.unobserve(x.target);x.target.classList.add('in')}})},{rootMargin:'0px 0px -8% 0px',threshold:.01});
+  els.forEach(function(n){var same=[].filter.call(n.parentElement.children,function(c){return c.tagName===n.tagName});
+    n.setAttribute('data-r','');n.style.setProperty('--i',Math.min(5,Math.max(0,same.indexOf(n))));io.observe(n)});
+  root.classList.add('mv');
+  addEventListener('beforeprint',function(){els.forEach(function(n){n.classList.add('in')})});
+}
+document.addEventListener('pointerover',function(ev){var b=ev.target.closest&&ev.target.closest('.btn,a.go');if(!b||b.contains(ev.relatedTarget))return;
+  var r=b.getBoundingClientRect();b.style.setProperty('--bx',ev.clientX-r.left+'px');b.style.setProperty('--by',ev.clientY-r.top+'px')});
+if(mouse&&!calm){
+  all('.tile,.cards>*,.media,.occ figure').forEach(function(c){c.addEventListener('pointermove',function(ev){var r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',((ev.clientX-r.left)/r.width-.5)*-2.4+'%');c.style.setProperty('--my',((ev.clientY-r.top)/r.height-.5)*-2.4+'%')})});
+  var hero=document.querySelector('.hero');
+  if(hero)hero.addEventListener('pointermove',function(ev){var r=hero.getBoundingClientRect();
+    hero.style.setProperty('--hx',((ev.clientX-r.left)/r.width-.5)*2);hero.style.setProperty('--hy',((ev.clientY-r.top)/r.height-.5)*2)});
+}
+// the page lifts off the footer, only where the whole footer fits on the screen (else its top could never be seen)
+var foot=document.querySelector('footer.site'),main=document.querySelector('main'),bar=document.querySelector('.actbar');
+function fit(){if(!foot||!main)return;
+  root.classList.remove('uncover');
+  var b=bar?bar.offsetHeight:0; // 0 where the bar is not shown
+  root.style.setProperty('--bar',b+'px');root.classList.toggle('bar',b>0);
+  root.classList.toggle('uncover',!calm&&foot.offsetHeight<innerHeight*.86&&main.offsetHeight>innerHeight)}
+fit();addEventListener('resize',fit);addEventListener('load',fit);
+if(foot)foot.addEventListener('focusin',function(){if(root.classList.contains('uncover'))scrollTo({top:root.scrollHeight,behavior:'instant'})});
+})();
+</script>
+</body></html>
