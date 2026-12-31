@@ -31,7 +31,7 @@ header.site{position:sticky;top:0;z-index:40;background:#000}
 .shade{position:fixed;inset:0;z-index:30;background:rgb(0 0 0/.6);opacity:0;pointer-events:none;transition:opacity .4s}.shade.on{opacity:1;pointer-events:auto}
 .concept{position:relative;z-index:1;background:var(--wash);color:#fff;font-size:15px;padding:6px var(--pad);text-align:center}
 /* the room: the film lights the seats */
-.room{position:relative;min-height:calc(100svh - var(--head) - 36px);padding:clamp(20px,4vh,46px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7.4fr);gap:0 clamp(28px,4vw,72px);align-items:start;overflow:clip;background:#000;isolation:isolate}
+.room{position:relative;min-height:min(calc(100svh - var(--head) - 36px),940px);padding:clamp(20px,4vh,46px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7.4fr);gap:0 clamp(28px,4vw,72px);align-items:start;overflow:clip;background:#000;isolation:isolate}
 .now{position:relative;z-index:3;padding-bottom:clamp(150px,24vh,250px)}.now h1{font-size:clamp(36px,3.9vw,66px);min-height:2em}
 .days{display:flex;flex-wrap:wrap;gap:4px;margin:clamp(14px,2.6vh,26px) 0 8px -8px}.days a{display:grid;justify-items:center;min-width:46px;padding:5px 8px 7px;text-decoration:none;font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.02em;transition:color .25s,background-color .25s}.days span{font-weight:500;font-size:14px;letter-spacing:0;color:var(--soft)}
 .days a:hover{background:var(--wash)}.days [aria-current=true]{background:var(--yel);color:#000}.days [aria-current=true] span{color:#000}.days [hidden]{display:none}
